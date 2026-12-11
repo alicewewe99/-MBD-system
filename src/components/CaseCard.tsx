@@ -93,6 +93,7 @@ export const CaseCard: React.FC<CaseCardProps> = ({
             id={`case-name-${caseData.id}`}
             value={caseData.name}
             onChange={(e) => onChange({ name: e.target.value })}
+            autoComplete="off"
             className="case-name w-full px-3.5 py-2.5 min-h-[44px] bg-[#FFFDF8] border-[1.5px] border-[#5E4B3C] rounded-xl focus:outline-none focus:border-[#C23E34] focus:ring-2 focus:ring-[#D94F44]/20 text-sm text-[#2B211A] placeholder-[#9E8B78] transition-colors"
             placeholder="請輸入個案姓名（例如：林小明）"
           />
@@ -130,6 +131,7 @@ export const CaseCard: React.FC<CaseCardProps> = ({
               id={`case-date-${caseData.id}`}
               value={caseData.date}
               onChange={(e) => onChange({ date: e.target.value })}
+              autoComplete="off"
               className="case-date font-mono-tabular w-full px-3.5 py-2.5 min-h-[44px] bg-[#FFFDF8] border-[1.5px] border-[#5E4B3C] rounded-xl focus:outline-none focus:border-[#C23E34] focus:ring-2 focus:ring-[#D94F44]/20 text-sm text-[#2B211A] transition-colors"
             />
           </div>
@@ -147,6 +149,7 @@ export const CaseCard: React.FC<CaseCardProps> = ({
               id={`case-reason-${caseData.id}`}
               value={caseData.reason}
               onChange={(e) => onChange({ reason: e.target.value })}
+              autoComplete="off"
               className="case-reason w-full px-3.5 py-2.5 min-h-[44px] bg-[#FFFDF8] border-[1.5px] border-[#5E4B3C] rounded-xl focus:outline-none focus:border-[#C23E34] focus:ring-2 focus:ring-[#D94F44]/20 text-sm text-[#2B211A] placeholder-[#9E8B78] transition-colors"
               placeholder="請輸入出院原因"
             />

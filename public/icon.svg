@@ -1,352 +1,263 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
   <defs>
-    <!-- Background Canvas: Warm cozy cream squircle -->
-    <linearGradient id="bgCream" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#faf5ec" />
-      <stop offset="50%" stop-color="#f5efe4" />
-      <stop offset="100%" stop-color="#ece4d4" />
+    <!-- Warm Ivory Cotton Watercolor Paper Canvas -->
+    <linearGradient id="paperBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FCF9F0" />
+      <stop offset="55%" stop-color="#F6EFE0" />
+      <stop offset="100%" stop-color="#EDE3CE" />
     </linearGradient>
 
-    <!-- Turtle Head Skin Gradient (Warm Sage/Olive Green) -->
-    <radialGradient id="turtleHead" cx="48%" cy="42%" r="58%">
-      <stop offset="0%" stop-color="#dde1c0" />
-      <stop offset="50%" stop-color="#cad0a5" />
-      <stop offset="85%" stop-color="#b6bc8d" />
-      <stop offset="100%" stop-color="#9fa676" />
+    <!-- Soft Watercolor Sky & Meadow Halo Wash behind Turtle -->
+    <radialGradient id="skyWash" cx="50%" cy="38%" r="48%">
+      <stop offset="0%" stop-color="#DCEBF2" stop-opacity="0.85" />
+      <stop offset="65%" stop-color="#E7F0E4" stop-opacity="0.5" />
+      <stop offset="100%" stop-color="#F6EFE0" stop-opacity="0" />
     </radialGradient>
 
-    <!-- Turtle Limbs Skin Gradient -->
-    <radialGradient id="turtleLimb" cx="45%" cy="40%" r="60%">
-      <stop offset="0%" stop-color="#d6dcba" />
-      <stop offset="60%" stop-color="#bfc696" />
-      <stop offset="100%" stop-color="#a4ab7b" />
+    <radialGradient id="meadowWash" cx="50%" cy="85%" r="45%">
+      <stop offset="0%" stop-color="#C9DDB9" stop-opacity="0.7" />
+      <stop offset="70%" stop-color="#DFEAD1" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#F6EFE0" stop-opacity="0" />
     </radialGradient>
 
-    <!-- Turtle Shell Outer (Rich Warm Cocoa Earth Brown) -->
-    <radialGradient id="shellOuter" cx="50%" cy="45%" r="55%">
-      <stop offset="0%" stop-color="#9a7657" />
-      <stop offset="50%" stop-color="#805d40" />
-      <stop offset="85%" stop-color="#69482d" />
-      <stop offset="100%" stop-color="#543820" />
+    <!-- Light Watercolor Turtle Skin (Sage / Soft Moss Green) -->
+    <radialGradient id="turtleSkinWash" cx="42%" cy="35%" r="62%">
+      <stop offset="0%" stop-color="#DCE7C6" />
+      <stop offset="55%" stop-color="#BDD19D" />
+      <stop offset="100%" stop-color="#9BB47B" />
     </radialGradient>
 
-    <!-- Shell Inner Rim (Warm Sandy Tan) -->
-    <linearGradient id="shellRim" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#e9dcbf" />
-      <stop offset="100%" stop-color="#d4c29e" />
+    <!-- Turtle Belly Plastron (Warm Buttercream Wash) -->
+    <linearGradient id="plastronWash" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FBF3DB" />
+      <stop offset="60%" stop-color="#F1E1BA" />
+      <stop offset="100%" stop-color="#E2CC9C" />
     </linearGradient>
 
-    <!-- Belly Plastron (Creamy Warm Yellow Tan) -->
-    <linearGradient id="bellyPlastron" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#fdf6e7" />
-      <stop offset="40%" stop-color="#f5e8cf" />
-      <stop offset="85%" stop-color="#ebd3ad" />
-      <stop offset="100%" stop-color="#dfc499" />
-    </linearGradient>
+    <!-- Turtle Shell (Warm Chestnut & Amber Ochre Watercolor) -->
+    <radialGradient id="shellWash" cx="45%" cy="40%" r="58%">
+      <stop offset="0%" stop-color="#C69767" />
+      <stop offset="55%" stop-color="#A67649" />
+      <stop offset="100%" stop-color="#855934" />
+    </radialGradient>
 
-    <!-- Book Cover (Earthy Muted Olive-Sage Green) -->
-    <linearGradient id="bookCover" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#a8b290" />
-      <stop offset="40%" stop-color="#95a07c" />
-      <stop offset="100%" stop-color="#7a8562" />
-    </linearGradient>
+    <!-- Big Apple Watercolor Wash (Luminous Picturebook Coral-Crimson) -->
+    <radialGradient id="appleWash" cx="35%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="#F48B7B" />
+      <stop offset="35%" stop-color="#DF5246" />
+      <stop offset="82%" stop-color="#C43B32" />
+      <stop offset="100%" stop-color="#9E2A24" />
+    </radialGradient>
 
-    <!-- Coffee inside Mug -->
-    <linearGradient id="coffeeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#63391b" />
-      <stop offset="100%" stop-color="#45230c" />
-    </linearGradient>
+    <!-- Apple Highlight Bloom -->
+    <radialGradient id="appleBloom" cx="35%" cy="32%" r="40%">
+      <stop offset="0%" stop-color="#FFF5EE" stop-opacity="0.78" />
+      <stop offset="60%" stop-color="#FAD4CC" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#DF5246" stop-opacity="0" />
+    </radialGradient>
 
-    <!-- Heart in Bubble (Warm Coral Red) -->
-    <linearGradient id="heartRed" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#e9695d" />
-      <stop offset="100%" stop-color="#d24f43" />
+    <!-- Apple Leaf Watercolor -->
+    <linearGradient id="leafWash" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#B5D38E" />
+      <stop offset="100%" stop-color="#769E56" />
     </linearGradient>
 
     <!-- Soft Cheek Blush -->
-    <radialGradient id="cheekBlush" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#e87e74" stop-opacity="0.65" />
-      <stop offset="50%" stop-color="#ed938a" stop-opacity="0.35" />
-      <stop offset="100%" stop-color="#ed938a" stop-opacity="0" />
+    <radialGradient id="cheekWash" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#E78A7C" stop-opacity="0.6" />
+      <stop offset="100%" stop-color="#E78A7C" stop-opacity="0" />
     </radialGradient>
 
-    <!-- Character Ground Soft Shadow -->
-    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
-      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#5c4431" flood-opacity="0.14" />
-    </filter>
-
-    <filter id="bubbleShadow" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="1" dy="3" stdDeviation="3.5" flood-color="#805d40" flood-opacity="0.16" />
+    <!-- Subtle Picturebook Drop Shadow -->
+    <filter id="inkShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#4A3728" flood-opacity="0.12" />
     </filter>
   </defs>
 
-  <!-- 1. Squircle App Icon Base Container -->
-  <rect x="8" y="8" width="496" height="496" rx="116" ry="116" fill="url(#bgCream)" stroke="#ece2d0" stroke-width="4" />
+  <!-- 1. Classic Picturebook Squircle Icon Frame -->
+  <rect x="14" y="14" width="484" height="484" rx="108" ry="108" fill="url(#paperBg)" stroke="#3B2E25" stroke-width="5" />
+  <!-- Delicate Double Fine-Pen Inner Border -->
+  <rect x="26" y="26" width="460" height="460" rx="96" ry="96" fill="none" stroke="#8C7662" stroke-width="1.8" stroke-dasharray="6 4" opacity="0.55" />
 
-  <!-- Ground Soft Shadow Under Turtle -->
-  <ellipse cx="256" cy="455" rx="158" ry="18" fill="#805d40" opacity="0.22" />
-  <ellipse cx="256" cy="453" rx="120" ry="11" fill="#543820" opacity="0.18" />
+  <!-- 2. Background Light Watercolor Washes -->
+  <ellipse cx="256" cy="210" rx="195" ry="165" fill="url(#skyWash)" />
+  <ellipse cx="256" cy="405" rx="205" ry="85" fill="url(#meadowWash)" />
 
-  <!-- 2. MAIN CHARACTER GROUP -->
-  <g filter="url(#softShadow)">
+  <!-- Ground Ink Sketch & Shadow -->
+  <ellipse cx="256" cy="436" rx="145" ry="16" fill="#9E8B70" opacity="0.24" />
+  <path d="M126,438 Q190,444 256,442 Q324,444 386,437" fill="none" stroke="#3B2E25" stroke-width="2.2" stroke-linecap="round" opacity="0.5" />
+  <!-- Tiny Wildflower & Grass Pen Tufts -->
+  <g stroke="#3B2E25" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.7">
+    <path d="M98,426 Q94,414 88,408" />
+    <path d="M104,428 Q106,416 112,410" />
+    <path d="M406,426 Q410,414 416,408" />
+    <path d="M400,428 Q398,418 392,412" />
+  </g>
+  <circle cx="88" cy="405" r="4" fill="#F2C96E" stroke="#3B2E25" stroke-width="1.6" />
+  <circle cx="416" cy="405" r="4" fill="#E88B7D" stroke="#3B2E25" stroke-width="1.6" />
 
-    <!-- TURTLE SHELL (Deep Earth Brown with textured rim scutes) -->
+  <!-- 3. MAIN CHARACTER: CUTE CARTOON TURTLE HOLDING A BIG APPLE (Fine Pen & Light Wash) -->
+  <g filter="url(#inkShadow)">
+
+    <!-- SHELL (Rounded Storybook Dome behind turtle) -->
     <g>
-      <!-- Outer Shell Silhouette -->
-      <path d="M110,310 C100,240 145,178 256,175 C367,178 412,240 402,310 C395,365 372,416 335,438 C290,455 222,455 177,438 C140,416 117,365 110,310 Z"
-            fill="url(#shellOuter)" stroke="#452c17" stroke-width="5" stroke-linejoin="round" />
+      <path d="M118,308 C108,228 158,166 256,164 C354,166 404,228 394,308 C386,368 358,410 318,425 C278,438 234,438 194,425 C154,410 126,368 118,308 Z"
+            fill="url(#shellWash)" stroke="#3B2E25" stroke-width="4" stroke-linejoin="round" />
 
-      <!-- Inner Shell Rim Cream Band -->
-      <path d="M128,308 C120,250 156,200 256,198 C356,200 392,250 384,308 C378,355 358,402 326,420 C286,436 226,436 186,420 C154,402 134,355 128,308 Z"
-            fill="none" stroke="url(#shellRim)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" />
+      <!-- Cream Rim Band of Shell -->
+      <path d="M134,306 C126,242 168,186 256,184 C344,186 386,242 378,306 C372,354 348,392 314,406 C278,418 234,418 198,406 C164,392 140,354 134,306 Z"
+            fill="none" stroke="#EFE1C2" stroke-width="11" opacity="0.88" />
 
-      <!-- Individual Shell Scutes Segments (Left & Right Flanges) -->
-      <!-- Left Rim Scutes -->
-      <path d="M116,260 C125,258 138,266 142,285 C132,290 120,288 112,280 Z" fill="#755236" stroke="#452c17" stroke-width="3" />
-      <path d="M110,305 C122,302 138,310 140,330 C128,335 116,330 110,320 Z" fill="#755236" stroke="#452c17" stroke-width="3" />
-      <path d="M118,348 C130,344 144,352 148,372 C136,378 124,370 116,360 Z" fill="#755236" stroke="#452c17" stroke-width="3" />
-      <path d="M136,390 C148,385 160,392 166,410 C152,416 140,408 132,400 Z" fill="#755236" stroke="#452c17" stroke-width="3" />
+      <!-- Fine Pen Scute Etchings on Outer Rim -->
+      <path d="M120,276 Q138,272 144,288" fill="none" stroke="#3B2E25" stroke-width="2.5" stroke-linecap="round" />
+      <path d="M118,322 Q136,318 142,334" fill="none" stroke="#3B2E25" stroke-width="2.5" stroke-linecap="round" />
+      <path d="M132,368 Q150,362 158,378" fill="none" stroke="#3B2E25" stroke-width="2.5" stroke-linecap="round" />
 
-      <!-- Right Rim Scutes -->
-      <path d="M396,260 C387,258 374,266 370,285 C380,290 392,288 400,280 Z" fill="#755236" stroke="#452c17" stroke-width="3" />
-      <path d="M402,305 C390,302 374,310 372,330 C384,335 396,330 402,320 Z" fill="#755236" stroke="#452c17" stroke-width="3" />
-      <path d="M394,348 C382,344 368,352 364,372 C376,378 388,370 396,360 Z" fill="#755236" stroke="#452c17" stroke-width="3" />
-      <path d="M376,390 C364,385 352,392 346,410 C360,416 372,408 380,400 Z" fill="#755236" stroke="#452c17" stroke-width="3" />
+      <path d="M392,276 Q374,272 368,288" fill="none" stroke="#3B2E25" stroke-width="2.5" stroke-linecap="round" />
+      <path d="M394,322 Q376,318 370,334" fill="none" stroke="#3B2E25" stroke-width="2.5" stroke-linecap="round" />
+      <path d="M380,368 Q362,362 354,378" fill="none" stroke="#3B2E25" stroke-width="2.5" stroke-linecap="round" />
     </g>
 
-    <!-- TURTLE BELLY PLASTRON (Warm cream with horizontal & vertical grooved plates) -->
+    <!-- BELLY PLASTRON -->
     <g>
-      <!-- Base Belly Silhouette -->
-      <path d="M182,280 C182,280 215,270 256,270 C297,270 330,280 330,280 C345,320 348,380 336,415 C310,442 285,448 256,448 C227,448 202,442 176,415 C164,380 167,320 182,280 Z"
-            fill="url(#bellyPlastron)" stroke="#826243" stroke-width="4.5" stroke-linejoin="round" />
-
-      <!-- Horizontal Plastron Division Grooves -->
-      <path d="M180,314 Q256,322 332,314" stroke="#ab8c69" stroke-width="3.5" stroke-linecap="round" fill="none" />
-      <path d="M174,352 Q256,360 338,352" stroke="#ab8c69" stroke-width="3.5" stroke-linecap="round" fill="none" />
-      <path d="M180,388 Q256,396 332,388" stroke="#ab8c69" stroke-width="3.5" stroke-linecap="round" fill="none" />
-      <path d="M198,422 Q256,428 314,422" stroke="#ab8c69" stroke-width="3" stroke-linecap="round" fill="none" />
-
-      <!-- Center Vertical Division Line -->
-      <path d="M256,272 L256,445" stroke="#ab8c69" stroke-width="3.5" stroke-linecap="round" />
-
-      <!-- Subtle inner shade on plastron boundaries -->
-      <path d="M180,282 C170,330 172,390 182,416" stroke="#cbb38e" stroke-width="3" fill="none" opacity="0.6" />
-      <path d="M332,282 C342,330 340,390 330,416" stroke="#cbb38e" stroke-width="3" fill="none" opacity="0.6" />
+      <path d="M180,264 C214,254 298,254 332,264 C346,314 346,374 330,408 C306,432 280,438 256,438 C232,438 206,432 182,408 C166,374 166,314 180,264 Z"
+            fill="url(#plastronWash)" stroke="#3B2E25" stroke-width="3.6" stroke-linejoin="round" />
+      <!-- Delicate Pen Plastron Plate Lines -->
+      <path d="M174,312 Q256,322 338,312" fill="none" stroke="#7A6248" stroke-width="2.2" stroke-linecap="round" />
+      <path d="M174,358 Q256,368 338,358" fill="none" stroke="#7A6248" stroke-width="2.2" stroke-linecap="round" />
+      <path d="M256,260 L256,434" fill="none" stroke="#7A6248" stroke-width="2.2" stroke-linecap="round" />
     </g>
 
-    <!-- BACK FEET (Two round chubby sage-green feet at bottom) -->
-    <!-- Left Foot -->
+    <!-- CHUBBY FEET -->
     <g>
-      <ellipse cx="180" cy="432" rx="36" ry="26" fill="url(#turtleLimb)" stroke="#453221" stroke-width="4.5" />
-      <!-- Foot Spots -->
-      <ellipse cx="166" cy="426" rx="6" ry="5" fill="#889262" opacity="0.75" />
-      <ellipse cx="182" cy="436" rx="5.5" ry="4.5" fill="#889262" opacity="0.75" />
-      <ellipse cx="196" cy="428" rx="5" ry="4" fill="#889262" opacity="0.75" />
-      <!-- Gentle toe indent lines -->
-      <path d="M162,448 C166,440 170,442 174,450" stroke="#453221" stroke-width="3" stroke-linecap="round" fill="none" />
-      <path d="M182,453 C186,445 190,447 194,453" stroke="#453221" stroke-width="3" stroke-linecap="round" fill="none" />
+      <!-- Left Foot -->
+      <ellipse cx="182" cy="422" rx="34" ry="23" transform="rotate(-10, 182, 422)" fill="url(#turtleSkinWash)" stroke="#3B2E25" stroke-width="3.8" />
+      <path d="M164,436 Q168,426 173,438" fill="none" stroke="#3B2E25" stroke-width="2.4" stroke-linecap="round" />
+      <path d="M182,440 Q186,430 191,440" fill="none" stroke="#3B2E25" stroke-width="2.4" stroke-linecap="round" />
+      <circle cx="168" cy="416" r="4" fill="#829B64" opacity="0.65" />
+
+      <!-- Right Foot -->
+      <ellipse cx="330" cy="422" rx="34" ry="23" transform="rotate(10, 330, 422)" fill="url(#turtleSkinWash)" stroke="#3B2E25" stroke-width="3.8" />
+      <path d="M321,440 Q326,430 330,440" fill="none" stroke="#3B2E25" stroke-width="2.4" stroke-linecap="round" />
+      <path d="M339,438 Q344,426 348,436" fill="none" stroke="#3B2E25" stroke-width="2.4" stroke-linecap="round" />
+      <circle cx="344" cy="416" r="4" fill="#829B64" opacity="0.65" />
     </g>
 
-    <!-- Right Foot -->
+    <!-- TURTLE HEAD (Cute Rounded Picturebook Proportions, Peeking Happily Above Apple) -->
     <g>
-      <ellipse cx="332" cy="432" rx="36" ry="26" fill="url(#turtleLimb)" stroke="#453221" stroke-width="4.5" />
-      <!-- Foot Spots -->
-      <ellipse cx="346" cy="426" rx="6" ry="5" fill="#889262" opacity="0.75" />
-      <ellipse cx="330" cy="436" rx="5.5" ry="4.5" fill="#889262" opacity="0.75" />
-      <ellipse cx="316" cy="428" rx="5" ry="4" fill="#889262" opacity="0.75" />
-      <!-- Gentle toe indent lines -->
-      <path d="M318,453 C322,445 326,447 330,453" stroke="#453221" stroke-width="3" stroke-linecap="round" fill="none" />
-      <path d="M338,450 C342,442 346,440 350,448" stroke="#453221" stroke-width="3" stroke-linecap="round" fill="none" />
-    </g>
+      <path d="M162,188 C148,120 192,66 256,64 C320,66 364,120 350,188 C340,226 306,252 256,254 C206,252 172,226 162,188 Z"
+            fill="url(#turtleSkinWash)" stroke="#3B2E25" stroke-width="4.2" stroke-linejoin="round" />
 
-    <!-- CHUBBY ARMS HOLDING THE COFFEE MUG AND BOOK -->
-    <!-- Left Arm (Holding Coffee Mug) -->
-    <g>
-      <path d="M186,290 C156,298 132,326 130,360 C128,390 152,408 178,400 C194,395 200,378 196,356 C194,334 190,305 186,290 Z"
-            fill="url(#turtleLimb)" stroke="#453221" stroke-width="4.5" stroke-linejoin="round" />
-      <!-- Spots on left arm -->
-      <circle cx="150" cy="336" r="6" fill="#889262" opacity="0.75" />
-      <circle cx="162" cy="324" r="5.5" fill="#889262" opacity="0.75" />
-      <circle cx="144" cy="358" r="6.5" fill="#889262" opacity="0.75" />
-      <circle cx="158" cy="370" r="5" fill="#889262" opacity="0.75" />
-    </g>
-
-    <!-- Right Arm (Holding Book) -->
-    <g>
-      <path d="M326,290 C356,298 380,326 382,360 C384,390 360,408 334,400 C318,395 312,378 316,356 C318,334 322,305 326,290 Z"
-            fill="url(#turtleLimb)" stroke="#453221" stroke-width="4.5" stroke-linejoin="round" />
-      <!-- Spots on right arm -->
-      <circle cx="362" cy="336" r="6" fill="#889262" opacity="0.75" />
-      <circle cx="350" cy="324" r="5.5" fill="#889262" opacity="0.75" />
-      <circle cx="368" cy="358" r="6.5" fill="#889262" opacity="0.75" />
-      <circle cx="354" cy="370" r="5" fill="#889262" opacity="0.75" />
-    </g>
-
-    <!-- LEFT HAND ITEM: WHITE COFFEE MUG WITH "Good Food Good Day ☺" -->
-    <g transform="translate(142, 320)">
-      <!-- Mug Shadow -->
-      <ellipse cx="50" cy="85" rx="36" ry="9" fill="#543820" opacity="0.18" />
-
-      <!-- Mug Handle on the left -->
-      <path d="M22,26 C-4,26 -4,64 22,64" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round" />
-      <path d="M22,26 C-4,26 -4,64 22,64" fill="none" stroke="#453221" stroke-width="4.5" stroke-linecap="round" />
-      <!-- Handle inner hole -->
-      <path d="M20,34 C6,34 6,56 20,56" fill="none" stroke="#453221" stroke-width="4.5" stroke-linecap="round" />
-
-      <!-- Mug Body -->
-      <path d="M20,18 C20,12 80,12 80,18 L76,78 C76,85 24,85 24,78 Z"
-            fill="#ffffff" stroke="#453221" stroke-width="4.5" stroke-linejoin="round" />
-
-      <!-- Mug Rim & Warm Coffee Surface Inside -->
-      <ellipse cx="50" cy="18" rx="28" ry="8" fill="#e8dfce" stroke="#453221" stroke-width="4" />
-      <ellipse cx="50" cy="19" rx="23" ry="5.5" fill="url(#coffeeGrad)" />
-
-      <!-- Text on Mug: "Good Food Good Day ☺" in cute hand lettering -->
-      <text x="50" y="38" font-family="'Nunito', 'Comfortaa', 'Quicksand', 'Arial Rounded MT Bold', sans-serif"
-            font-size="12" font-weight="800" fill="#3a2514" text-anchor="middle" letter-spacing="0.2">Good</text>
-      <text x="50" y="52" font-family="'Nunito', 'Comfortaa', 'Quicksand', 'Arial Rounded MT Bold', sans-serif"
-            font-size="12" font-weight="800" fill="#3a2514" text-anchor="middle" letter-spacing="0.2">Food</text>
-      <text x="50" y="66" font-family="'Nunito', 'Comfortaa', 'Quicksand', 'Arial Rounded MT Bold', sans-serif"
-            font-size="10.5" font-weight="800" fill="#3a2514" text-anchor="middle" letter-spacing="0.1">Good Day</text>
-      <!-- Smiley Face below -->
-      <circle cx="47" cy="74" r="1.2" fill="#3a2514" />
-      <circle cx="53" cy="74" r="1.2" fill="#3a2514" />
-      <path d="M46.5,77 Q50,80 53.5,77" fill="none" stroke="#3a2514" stroke-width="1.3" stroke-linecap="round" />
-
-      <!-- Left Chubby Paw Wrapping Over Mug Handle/Front -->
-      <g transform="translate(14, 40)">
-        <ellipse cx="0" cy="0" rx="9" ry="14" fill="url(#turtleLimb)" stroke="#453221" stroke-width="3.5" transform="rotate(-15)" />
-        <ellipse cx="-2" cy="-4" rx="2.5" ry="3" fill="#889262" opacity="0.6" />
-      </g>
-    </g>
-
-    <!-- RIGHT HAND ITEM: HARDCOVER BOOK WITH "Better Days :-)" -->
-    <g transform="translate(290, 305) rotate(4)">
-      <!-- Book Shadow -->
-      <ellipse cx="44" cy="104" rx="34" ry="8" fill="#543820" opacity="0.18" />
-
-      <!-- Book Pages Block (Cream/White on top & sides) -->
-      <path d="M12,16 L48,6 L56,76 L20,86 Z" fill="#fffdfa" stroke="#453221" stroke-width="3" stroke-linejoin="round" />
-      <!-- Book Top Pages lines -->
-      <path d="M16,15 L46,7" stroke="#b0a594" stroke-width="1.8" />
-      <path d="M18,17 L48,9" stroke="#b0a594" stroke-width="1.8" />
-
-      <!-- Book Front Cover (Sage-Green) -->
-      <path d="M2,18 C2,18 20,24 58,16 L66,94 C34,101 10,95 10,95 Z"
-            fill="url(#bookCover)" stroke="#453221" stroke-width="4.5" stroke-linejoin="round" />
-
-      <!-- Book Spine (Left thickness) -->
-      <path d="M2,18 L10,95 L2,93 Z" fill="#5c6747" stroke="#453221" stroke-width="3.5" />
-
-      <!-- Text on Book: "Better Days :-)" in sweet hand lettering -->
-      <text x="36" y="50" font-family="'Nunito', 'Comfortaa', 'Quicksand', 'Arial Rounded MT Bold', sans-serif"
-            font-size="13" font-weight="800" fill="#2d3320" text-anchor="middle" letter-spacing="0.2">Better</text>
-      <text x="36" y="66" font-family="'Nunito', 'Comfortaa', 'Quicksand', 'Arial Rounded MT Bold', sans-serif"
-            font-size="13" font-weight="800" fill="#2d3320" text-anchor="middle" letter-spacing="0.2">Days</text>
-      <!-- Smiley Face below (.-)) -->
-      <path d="M31,77 Q36,83 41,77" fill="none" stroke="#2d3320" stroke-width="1.8" stroke-linecap="round" />
-      <circle cx="33" cy="74" r="1.3" fill="#2d3320" />
-      <circle cx="39" cy="74" r="1.3" fill="#2d3320" />
-
-      <!-- Right Chubby Paw Clasping the Book from Edge -->
-      <g transform="translate(62, 54)">
-        <ellipse cx="0" cy="0" rx="9" ry="14" fill="url(#turtleLimb)" stroke="#453221" stroke-width="3.5" transform="rotate(20)" />
-        <circle cx="0" cy="-2" r="2.5" fill="#889262" opacity="0.6" />
-      </g>
-    </g>
-
-    <!-- BIG ADORABLE ROUNDED HEAD (Sage Green with spots and lovable expression) -->
-    <g>
-      <!-- Head Base Dome -->
-      <path d="M165,220 C145,150 185,95 256,92 C327,95 367,150 347,220 C336,258 304,282 256,284 C208,282 176,258 165,220 Z"
-            fill="url(#turtleHead)" stroke="#453221" stroke-width="5.5" stroke-linejoin="round" />
-
-      <!-- Head Top Gentle Highlights -->
-      <ellipse cx="236" cy="120" rx="44" ry="20" fill="#ffffff" opacity="0.22" />
-
-      <!-- TORTOISE SPOTS ON FOREHEAD AND CROWN (Natural watercolor texture spots) -->
-      <g fill="#889262" opacity="0.75">
-        <!-- Top Crown Spots -->
-        <ellipse cx="256" cy="118" rx="9" ry="7" />
-        <ellipse cx="238" cy="130" rx="8" ry="6.5" />
-        <ellipse cx="274" cy="130" rx="8" ry="6.5" />
-        <ellipse cx="218" cy="142" rx="7" ry="5.5" />
-        <ellipse cx="294" cy="142" rx="7" ry="5.5" />
-        <ellipse cx="256" cy="140" rx="9.5" ry="7.5" />
-
-        <!-- Mid Brow Spots -->
-        <ellipse cx="236" cy="154" rx="7.5" ry="6" />
-        <ellipse cx="276" cy="154" rx="7.5" ry="6" />
-        <ellipse cx="256" cy="162" rx="7" ry="5" />
-        <ellipse cx="204" cy="162" rx="6" ry="5" />
-        <ellipse cx="308" cy="162" rx="6" ry="5" />
+      <!-- Forehead Watercolor Spots -->
+      <g fill="#7D985F" opacity="0.65">
+        <ellipse cx="256" cy="88" rx="8.5" ry="6" />
+        <ellipse cx="234" cy="100" rx="7" ry="5" />
+        <ellipse cx="278" cy="100" rx="7" ry="5" />
+        <ellipse cx="256" cy="110" rx="6.5" ry="4.5" />
+        <ellipse cx="212" cy="112" rx="5.5" ry="4" />
+        <ellipse cx="300" cy="112" rx="5.5" ry="4" />
       </g>
 
-      <!-- DELICATE EYEBROWS -->
-      <path d="M196,170 Q208,165 218,171" fill="none" stroke="#686e4e" stroke-width="2.5" stroke-linecap="round" />
-      <path d="M316,170 Q304,165 294,171" fill="none" stroke="#686e4e" stroke-width="2.5" stroke-linecap="round" />
+      <!-- Fine Pen Eyebrows -->
+      <path d="M198,136 Q210,129 221,136" fill="none" stroke="#3B2E25" stroke-width="2.4" stroke-linecap="round" />
+      <path d="M314,136 Q302,129 291,136" fill="none" stroke="#3B2E25" stroke-width="2.4" stroke-linecap="round" />
 
-      <!-- BIG, GLOSSY, SOULFUL DARK EYES -->
-      <!-- Left Eye -->
+      <!-- Expressive Shiny Storybook Eyes -->
       <g>
-        <ellipse cx="206" cy="195" rx="14" ry="17" fill="#241a12" stroke="#453221" stroke-width="2" />
-        <!-- Big White Catchlight Highlight -->
-        <circle cx="202" cy="188" r="5" fill="#ffffff" />
-        <!-- Secondary small sparkle highlight -->
-        <circle cx="212" cy="202" r="2.2" fill="#ffffff" opacity="0.85" />
+        <ellipse cx="208" cy="160" rx="13" ry="16" fill="#2A201B" />
+        <circle cx="203" cy="153" r="4.8" fill="#FFFFFF" />
+        <circle cx="213" cy="166" r="2.2" fill="#FFFFFF" opacity="0.85" />
       </g>
-
-      <!-- Right Eye -->
       <g>
-        <ellipse cx="306" cy="195" rx="14" ry="17" fill="#241a12" stroke="#453221" stroke-width="2" />
-        <!-- Big White Catchlight Highlight -->
-        <circle cx="302" cy="188" r="5" fill="#ffffff" />
-        <!-- Secondary small sparkle highlight -->
-        <circle cx="312" cy="202" r="2.2" fill="#ffffff" opacity="0.85" />
+        <ellipse cx="304" cy="160" rx="13" ry="16" fill="#2A201B" />
+        <circle cx="299" cy="153" r="4.8" fill="#FFFFFF" />
+        <circle cx="309" cy="166" r="2.2" fill="#FFFFFF" opacity="0.85" />
       </g>
 
-      <!-- ROSY CHEEK BLUSH (Soft and warm with subtle hand-drawn hatch lines) -->
-      <!-- Left Cheek -->
-      <ellipse cx="178" cy="225" rx="26" ry="18" fill="url(#cheekBlush)" />
-      <g stroke="#d96a60" stroke-width="2" stroke-linecap="round" opacity="0.45">
-        <line x1="168" y1="228" x2="176" y2="218" />
-        <line x1="176" y1="231" x2="184" y2="221" />
-        <line x1="184" y1="232" x2="192" y2="222" />
+      <!-- Warm Watercolor Cheek Blush + Pen Hatch -->
+      <ellipse cx="180" cy="188" rx="22" ry="14" fill="url(#cheekWash)" />
+      <ellipse cx="332" cy="188" rx="22" ry="14" fill="url(#cheekWash)" />
+      <g stroke="#C85D51" stroke-width="1.8" stroke-linecap="round" opacity="0.55">
+        <line x1="172" y1="191" x2="178" y2="183" />
+        <line x1="180" y1="192" x2="186" y2="184" />
+        <line x1="326" y1="192" x2="332" y2="184" />
+        <line x1="334" y1="191" x2="340" y2="183" />
       </g>
 
-      <!-- Right Cheek -->
-      <ellipse cx="334" cy="225" rx="26" ry="18" fill="url(#cheekBlush)" />
-      <g stroke="#d96a60" stroke-width="2" stroke-linecap="round" opacity="0.45">
-        <line x1="320" y1="232" x2="328" y2="222" />
-        <line x1="328" y1="231" x2="336" y2="221" />
-        <line x1="336" y1="228" x2="344" y2="218" />
-      </g>
+      <!-- Cute Tiny Nostrils -->
+      <circle cx="250" cy="168" r="2.2" fill="#3B2E25" />
+      <circle cx="262" cy="168" r="2.2" fill="#3B2E25" />
 
-      <!-- CUTE NOSTRILS (Two tiny dots in center) -->
-      <ellipse cx="249" cy="204" rx="2.5" ry="3.2" fill="#453221" />
-      <ellipse cx="263" cy="204" rx="2.5" ry="3.2" fill="#453221" />
-
-      <!-- SWEET GENTLE SMILE (~‿~) -->
-      <path d="M232,224 Q244,238 256,238 Q268,238 280,224"
-            fill="none" stroke="#362211" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
-      <!-- Dimple accents -->
-      <path d="M230,222 Q232,226 234,226" fill="none" stroke="#362211" stroke-width="3" stroke-linecap="round" />
-      <path d="M282,222 Q280,226 278,226" fill="none" stroke="#362211" stroke-width="3" stroke-linecap="round" />
+      <!-- Joyful Picturebook Smile -->
+      <path d="M234,186 Q245,198 256,198 Q267,198 278,186" fill="none" stroke="#3B2E25" stroke-width="3.8" stroke-linecap="round" />
+      <!-- Subtle Double-Chin / Neck Shadow Wash -->
+      <path d="M214,236 Q256,246 298,236" fill="none" stroke="#768D5B" stroke-width="2.2" stroke-linecap="round" opacity="0.7" />
     </g>
 
-    <!-- 3. UPPER RIGHT FLOATING SPEECH BUBBLE WITH RED HEART -->
-    <g filter="url(#bubbleShadow)" transform="translate(362, 54)">
-      <!-- Bubble Body & Pointer Tail -->
-      <path d="M46,10 C74,10 94,28 94,52 C94,76 74,94 46,94 C38,94 30,92 24,88 L8,96 L14,78 C10,70 8,62 8,52 C8,28 28,10 46,10 Z"
-            fill="#ffffff" stroke="#5c4431" stroke-width="4.5" stroke-linejoin="round" />
+    <!-- BIG LUSCIOUS PICTUREBOOK RED APPLE HELD IN FRONT -->
+    <g transform="translate(256, 316)">
+      <!-- Apple Main Silhouetted Plump Shape -->
+      <path d="M0,-62 C26,-78 72,-74 86,-32 C100,12 80,68 42,84 C24,92 10,82 0,80 C-10,82 -24,92 -42,84 C-80,68 -100,12 -86,-32 C-72,-74 -26,-78 0,-62 Z"
+            fill="url(#appleWash)" stroke="#3B2E25" stroke-width="4.2" stroke-linejoin="round" />
 
-      <!-- Warm Red Coral Heart Inside Bubble -->
-      <path d="M51,68 C51,68 32,54 32,41 C32,32 38,26 46,26 C50,26 53,29 55,33 C57,29 60,26 64,26 C72,26 78,32 78,41 C78,54 59,68 59,68 L55,72 Z"
-            fill="url(#heartRed)" />
+      <!-- Soft Watercolor Highlight Bloom -->
+      <ellipse cx="-28" cy="-24" rx="34" ry="26" transform="rotate(-24, -28, -24)" fill="url(#appleBloom)" />
+      <!-- Crisp White Picturebook Reflection Arc -->
+      <path d="M-54,-28 C-56,-42 -42,-54 -28,-54" fill="none" stroke="#FFF9F4" stroke-width="4.5" stroke-linecap="round" opacity="0.82" />
+      <circle cx="-60" cy="-12" r="3.2" fill="#FFF9F4" opacity="0.78" />
 
-      <!-- Soft shine highlight on heart -->
-      <path d="M38,34 C36,38 36,44 42,48" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.6" />
+      <!-- Fine Pen Crosshatch Shading at Bottom Right of Apple -->
+      <g stroke="#5A1C19" stroke-width="1.6" stroke-linecap="round" opacity="0.35">
+        <path d="M46,56 Q62,48 70,32" fill="none" />
+        <path d="M36,68 Q56,60 66,44" fill="none" />
+        <path d="M24,74 Q42,70 54,58" fill="none" />
+      </g>
+
+      <!-- Apple Dimple & Stem -->
+      <path d="M-16,-58 Q0,-50 16,-58" fill="none" stroke="#3B2E25" stroke-width="2.8" stroke-linecap="round" />
+      <path d="M0,-55 Q4,-78 14,-90" fill="none" stroke="#4D3321" stroke-width="6" stroke-linecap="round" />
+      <path d="M0,-55 Q4,-78 14,-90" fill="none" stroke="#8C6239" stroke-width="2.5" stroke-linecap="round" />
+
+      <!-- Fresh Watercolor Green Leaf on Stem -->
+      <g transform="translate(8, -76) rotate(16)">
+        <path d="M0,0 C18,-22 46,-20 52,-4 C44,12 18,16 0,0 Z" fill="url(#leafWash)" stroke="#3B2E25" stroke-width="3.2" stroke-linejoin="round" />
+        <path d="M4,-1 Q26,-6 44,-3" fill="none" stroke="#3B2E25" stroke-width="2" stroke-linecap="round" />
+      </g>
     </g>
 
+    <!-- CHUBBY TURTLE PAWS HUGGING THE BIG APPLE FROM BOTH SIDES -->
+    <!-- Left Arm & Paw -->
+    <g>
+      <path d="M168,266 C138,274 126,306 138,334 C148,358 176,364 196,352 C210,342 212,320 198,308 C186,298 178,284 168,266 Z"
+            fill="url(#turtleSkinWash)" stroke="#3B2E25" stroke-width="4" stroke-linejoin="round" />
+      <!-- Little Paw Fingertip Marks -->
+      <path d="M194,322 Q186,326 184,334" fill="none" stroke="#3B2E25" stroke-width="2.4" stroke-linecap="round" />
+      <path d="M196,336 Q188,338 186,346" fill="none" stroke="#3B2E25" stroke-width="2.4" stroke-linecap="round" />
+      <!-- Skin spots on arm -->
+      <circle cx="154" cy="312" r="5" fill="#7D985F" opacity="0.6" />
+      <circle cx="164" cy="330" r="4" fill="#7D985F" opacity="0.6" />
+    </g>
+
+    <!-- Right Arm & Paw -->
+    <g>
+      <path d="M344,266 C374,274 386,306 374,334 C364,358 336,364 316,352 C302,342 300,320 314,308 C326,298 334,284 344,266 Z"
+            fill="url(#turtleSkinWash)" stroke="#3B2E25" stroke-width="4" stroke-linejoin="round" />
+      <!-- Little Paw Fingertip Marks -->
+      <path d="M318,322 Q326,326 328,334" fill="none" stroke="#3B2E25" stroke-width="2.4" stroke-linecap="round" />
+      <path d="M316,336 Q324,338 326,346" fill="none" stroke="#3B2E25" stroke-width="2.4" stroke-linecap="round" />
+      <!-- Skin spots on arm -->
+      <circle cx="358" cy="312" r="5" fill="#7D985F" opacity="0.6" />
+      <circle cx="348" cy="330" r="4" fill="#7D985F" opacity="0.6" />
+    </g>
+
+  </g>
+
+  <!-- Subtle Hand-drawn Star & Sparkle Pen Accents in Corner Sky -->
+  <g stroke="#3B2E25" stroke-width="2" fill="#F2C96E" stroke-linejoin="round">
+    <path d="M108,118 L113,130 L125,132 L115,140 L118,152 L108,145 L98,152 L101,140 L91,132 L103,130 Z" />
+  </g>
+  <g stroke="#3B2E25" stroke-width="1.8" fill="#F2C96E" stroke-linejoin="round">
+    <circle cx="404" cy="126" r="5.5" />
+    <circle cx="422" cy="146" r="3.5" fill="#E88B7D" />
   </g>
 </svg>

@@ -1,20 +1,55 @@
 @import "tailwindcss";
 
 @layer base {
+  :root {
+    --ink-primary: #2B211A;
+    --ink-secondary: #5E4B3C;
+    --ink-muted: #84705E;
+    --paper-canvas: #F7F1E3;
+    --paper-card: #FCF9F1;
+    --wash-sky: #DCEAF0;
+    --wash-sage: #D8E6CC;
+    --wash-ochre: #F5E5BD;
+    --wash-coral: #D94F44;
+  }
+
   body {
-    font-family: 'Fredoka', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background: linear-gradient(135deg, #fef08a 0%, #fde047 50%, #d97706 100%);
+    font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background-color: #F7F1E3;
+    background-image:
+      radial-gradient(circle at 12% 10%, rgba(210, 232, 240, 0.65) 0%, transparent 45%),
+      radial-gradient(circle at 88% 16%, rgba(244, 224, 174, 0.55) 0%, transparent 42%),
+      radial-gradient(circle at 18% 88%, rgba(207, 226, 192, 0.58) 0%, transparent 48%),
+      radial-gradient(circle at 85% 84%, rgba(238, 196, 186, 0.35) 0%, transparent 44%);
     background-attachment: fixed;
     min-height: 100vh;
-    color: #451a03;
+    color: #2B211A;
     overflow-x: hidden;
   }
 }
 
+.font-storybook {
+  font-family: 'Fraunces', 'Noto Serif TC', Georgia, serif;
+}
+
+.font-mono-tabular {
+  font-family: 'JetBrains Mono', 'Noto Sans TC', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Fine watercolor paper grain texture overlay */
+.paper-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
 .bg-decor {
   position: fixed;
-  top: 0;
-  left: 0;
+  inset: 0;
   width: 100%;
   height: 100%;
   pointer-events: none;
@@ -24,69 +59,99 @@
 
 .floating-item {
   position: absolute;
-  animation: floatItem linear infinite;
+  animation: floatGentle linear infinite;
   user-select: none;
+  will-change: transform, opacity;
 }
 
-@keyframes floatItem {
+@keyframes floatGentle {
   0% {
-    transform: translateY(105vh) rotate(0deg);
+    transform: translateY(104vh) rotate(-6deg);
     opacity: 0;
   }
-  20% {
-    opacity: 0.7;
+  15% {
+    opacity: 0.42;
   }
-  80% {
-    opacity: 0.7;
+  85% {
+    opacity: 0.42;
   }
   100% {
-    transform: translateY(-10vh) rotate(360deg);
+    transform: translateY(-12vh) rotate(8deg);
     opacity: 0;
   }
 }
 
-.castle-card {
-  background: rgba(255, 251, 235, 0.95);
-  backdrop-filter: blur(12px);
-  border: 4px solid #b45309;
-  box-shadow: 0 12px 30px rgba(120, 53, 15, 0.2);
+@media (prefers-reduced-motion: reduce) {
+  .floating-item {
+    animation: none;
+    opacity: 0.15;
+  }
 }
 
-.case-card {
-  background: rgba(255, 251, 235, 0.96);
-  border: 3px solid #d97706;
-  box-shadow: 0 8px 20px rgba(180, 83, 9, 0.15);
+/* Classic Pen & Light Wash card container */
+.pen-wash-card {
+  background: rgba(252, 249, 241, 0.94);
+  border: 1.5px solid #3B2E25;
+  box-shadow:
+    0 6px 20px rgba(59, 46, 37, 0.07),
+    3px 3px 0 rgba(59, 46, 37, 0.11);
 }
 
-.yoshi-button {
-  background: linear-gradient(180deg, #dc2626 0%, #991b1b 100%);
-  border: 3px solid #fca5a5;
-  box-shadow: 0 4px 0 #7f1d1d, 0 6px 14px rgba(0,0,0,0.25);
-  transition: all 0.1s ease;
+/* Inner fine-ink ruled journal paper for preview */
+.pen-journal-textarea {
+  background-color: #FFFDF8;
+  background-image: linear-gradient(to bottom, transparent 27px, rgba(132, 112, 94, 0.14) 28px);
+  background-size: 100% 28px;
+  line-height: 28px;
 }
 
-.yoshi-button:hover {
-  background: linear-gradient(180deg, #ef4444 0%, #b91c1c 100%);
+/* Primary Mario-Red Watercolor Pen Button */
+.pen-btn-primary {
+  background: linear-gradient(180deg, #E25E52 0%, #CC463B 100%);
+  border: 1.5px solid #3B2E25;
+  box-shadow: 0 3px 0 #3B2E25;
+  transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.15s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.15s ease;
 }
 
-.yoshi-button:active {
-  transform: translateY(4px);
-  box-shadow: 0 0 0 #7f1d1d, 0 2px 4px rgba(0,0,0,0.25);
+.pen-btn-primary:hover {
+  background: linear-gradient(180deg, #EA6B5F 0%, #D64D42 100%);
 }
 
-.add-button {
-  background: linear-gradient(180deg, #d97706 0%, #b45309 100%);
-  border: 3px solid #fde68a;
-  box-shadow: 0 4px 0 #78350f, 0 6px 14px rgba(0,0,0,0.25);
-  transition: all 0.1s ease;
+.pen-btn-primary:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #3B2E25;
 }
 
-.add-button:hover {
-  background: linear-gradient(180deg, #f59e0b 0%, #c2410c 100%);
+/* Secondary Sage / Coin-Ochre Watercolor Pen Button */
+.pen-btn-secondary {
+  background: linear-gradient(180deg, #F4D584 0%, #E7BE62 100%);
+  border: 1.5px solid #3B2E25;
+  box-shadow: 0 3px 0 #3B2E25;
+  color: #2B211A;
+  transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.15s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.add-button:active {
-  transform: translateY(4px);
-  box-shadow: 0 0 0 #78350f, 0 2px 4px rgba(0,0,0,0.25);
+.pen-btn-secondary:hover {
+  background: linear-gradient(180deg, #F8DD94 0%, #ECC66E 100%);
 }
 
+.pen-btn-secondary:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #3B2E25;
+}
+
+/* Subtle pen-outline utility button */
+.pen-btn-ghost {
+  background: rgba(252, 249, 241, 0.9);
+  border: 1.5px solid #5E4B3C;
+  color: #2B211A;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.pen-btn-ghost:hover {
+  background: #EFE6D2;
+}
+
+.pen-btn-ghost:active {
+  transform: translateY(1px);
+}

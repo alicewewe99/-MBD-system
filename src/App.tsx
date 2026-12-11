@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { PlusCircle, Sparkles, Check, Copy, RotateCcw } from 'lucide-react';
+import { PlusCircle, Sparkles, Check, Copy, RotateCcw, BookOpen } from 'lucide-react';
 import { BackgroundDecor } from './components/BackgroundDecor.tsx';
 import { Header } from './components/Header.tsx';
 import { CaseCard } from './components/CaseCard.tsx';
@@ -112,7 +112,7 @@ export default function App() {
         setCopied(false);
       }, 3000);
     } else {
-      showModal('❌ 複製失敗，請手動複製下方文字框內容。');
+      showModal('複製失敗，請手動選取並複製右側文字框內容。');
     }
   };
 
@@ -127,7 +127,7 @@ export default function App() {
     }
 
     if (!isValid) {
-      showModal('⚠️ 請完整填寫所有個案的欄位資訊（個案、出院日期、出院原因）才能跟著耀西一起採蘑菇出發喔！');
+      showModal('請完整填寫所有個案的欄位資訊（個案姓名、出院日期、出院原因），才能跟著眼鏡小烏龜出發送出通知！');
       return;
     }
 
@@ -146,115 +146,145 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen text-amber-950 p-4 sm:p-6 md:p-8 relative">
+    <div className="min-h-screen text-[#2B211A] px-4 py-5 sm:px-6 sm:py-8 relative">
       <BackgroundDecor />
 
-      <div className="max-w-xl mx-auto relative z-10">
+      <div className="max-w-5xl mx-auto relative z-10">
         <Header />
 
-        <main className="space-y-4">
-          <div className="flex items-center justify-between px-1">
-            <span className="text-xs font-bold text-amber-900 bg-amber-100/80 px-3 py-1 rounded-full border border-amber-300 shadow-xs">
-              目前共 {cases.length} 組個案
-            </span>
-            <div className="flex gap-2">
-              <button
-                type="button"
-                onClick={handleFillSample}
-                className="text-xs font-bold text-amber-900 bg-amber-200/90 hover:bg-amber-300 px-2.5 py-1 rounded-lg border border-amber-400 transition-all cursor-pointer shadow-xs"
-                title="填入範例資料"
-              >
-                🪄 範例資料
-              </button>
-              <button
-                type="button"
-                onClick={handleReset}
-                className="text-xs font-bold text-amber-900 bg-amber-100 hover:bg-amber-200 px-2.5 py-1 rounded-lg border border-amber-300 transition-all flex items-center gap-1 cursor-pointer shadow-xs"
-                title="重設所有資料"
-              >
-                <RotateCcw className="w-3 h-3" />
-                <span>重設</span>
-              </button>
-            </div>
-          </div>
+        <main className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-7 items-start">
+          {/* Left Column: Case Editors & Primary Actions */}
+          <div className="lg:col-span-7 space-y-4">
+            {/* Clean toolbar with unboxed metadata */}
+            <div className="flex items-center justify-between gap-3 px-0.5 flex-wrap">
+              <div className="text-sm font-bold text-[#2B211A] flex items-center gap-2 tabular-nums">
+                <span>冒險隊伍</span>
+                <span aria-hidden="true" className="text-[#84705E]">·</span>
+                <span className="text-[#5E4B3C] font-medium">目前共 {cases.length} 組個案</span>
+              </div>
 
-          <div id="casesContainer" className="space-y-4">
-            {cases.map((c, index) => (
-              <CaseCard
-                key={c.id}
-                index={index + 1}
-                caseData={c}
-                onChange={(updates) => handleUpdateCase(c.id, updates)}
-                onDelete={() => handleRemoveCase(c.id)}
-                canDelete={cases.length > 1}
-              />
-            ))}
-          </div>
-
-          {/* Add case button */}
-          <button
-            type="button"
-            id="addCaseBtn"
-            onClick={handleAddCase}
-            className="add-button w-full py-3.5 text-white rounded-2xl font-bold text-base flex items-center justify-center gap-2 transition-all cursor-pointer shadow-lg"
-          >
-            <PlusCircle className="w-5 h-5 text-amber-200" />
-            <span>➕ 新增個案套組</span>
-          </button>
-
-          {/* Generate and copy button */}
-          <div className="pt-2">
-            <button
-              type="button"
-              id="generateBtn"
-              onClick={handleGenerateAndCopy}
-              className="yoshi-button w-full py-4 text-white rounded-2xl font-extrabold text-lg flex items-center justify-center gap-2 transition-all cursor-pointer shadow-xl tracking-wide"
-            >
-              <Sparkles className="w-5 h-5 text-yellow-300" />
-              <span>🚀 產生並複製冒險通知文字</span>
-            </button>
-          </div>
-
-          {/* Result preview output card */}
-          <div className="mt-6 castle-card p-5 rounded-3xl">
-            <div className="flex items-center justify-between mb-2">
-              <label
-                htmlFor="resultOutput"
-                className="text-xs font-bold text-amber-900 uppercase tracking-wider flex items-center gap-1.5"
-              >
-                <span>📜</span> 最終產出預覽：
-              </label>
               <div className="flex items-center gap-2">
-                <span
-                  id="copyTip"
-                  className={`text-xs text-amber-950 font-bold transition-all duration-200 flex items-center gap-1 bg-amber-300 px-2.5 py-1 rounded-full border border-amber-500 shadow-xs ${
-                    copied ? 'opacity-100 scale-100' : 'opacity-0 scale-95 pointer-events-none'
-                  }`}
+                <button
+                  type="button"
+                  onClick={handleFillSample}
+                  className="pen-btn-ghost text-xs font-bold px-3 py-2 min-h-[38px] rounded-xl cursor-pointer whitespace-nowrap"
+                  title="填入範例資料"
                 >
-                  <Check className="w-3.5 h-3.5 text-emerald-700" /> 已成功複製！
-                </span>
-
-                {resultText && (
-                  <button
-                    type="button"
-                    onClick={() => copyToClipboard(resultText)}
-                    className="text-xs font-bold text-amber-900 hover:text-amber-950 bg-amber-100 hover:bg-amber-200 px-2.5 py-1 rounded-lg border border-amber-300 flex items-center gap-1 transition-all cursor-pointer"
-                    title="再次複製"
-                  >
-                    <Copy className="w-3.5 h-3.5" />
-                    <span>複製</span>
-                  </button>
-                )}
+                  填入範例
+                </button>
+                <button
+                  type="button"
+                  onClick={handleReset}
+                  className="pen-btn-ghost text-xs font-bold px-3 py-2 min-h-[38px] rounded-xl flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+                  title="重設所有資料"
+                >
+                  <RotateCcw className="w-3.5 h-3.5 text-[#5E4B3C]" />
+                  <span>重設</span>
+                </button>
               </div>
             </div>
-            <textarea
-              id="resultOutput"
-              readOnly
-              rows={8}
-              value={resultText}
-              className="w-full p-4 bg-white border-2 border-amber-600 rounded-2xl text-sm font-mono text-amber-950 focus:outline-none shadow-inner resize-y leading-relaxed"
-              placeholder="點擊上方按鈕後，這裡會顯示符合指定格式的文字..."
-            />
+
+            <div id="casesContainer" className="space-y-4">
+              {cases.map((c, index) => (
+                <CaseCard
+                  key={c.id}
+                  index={index + 1}
+                  caseData={c}
+                  onChange={(updates) => handleUpdateCase(c.id, updates)}
+                  onDelete={() => handleRemoveCase(c.id)}
+                  canDelete={cases.length > 1}
+                />
+              ))}
+            </div>
+
+            {/* Action buttons */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+              <button
+                type="button"
+                id="addCaseBtn"
+                onClick={handleAddCase}
+                className="pen-btn-secondary w-full py-3.5 px-4 min-h-[48px] rounded-xl font-bold text-sm flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
+              >
+                <PlusCircle className="w-4 h-4 text-[#2B211A]" />
+                <span>新增個案套組</span>
+              </button>
+
+              <button
+                type="button"
+                id="generateBtn"
+                onClick={handleGenerateAndCopy}
+                className="pen-btn-primary w-full py-3.5 px-4 min-h-[48px] text-white rounded-xl font-bold text-sm flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
+              >
+                <Sparkles className="w-4 h-4 text-[#FBF3DB]" />
+                <span>產生並複製通知文字</span>
+              </button>
+            </div>
+          </div>
+
+          {/* Right Column: Ruled Journal Output Preview & Storybook Guide */}
+          <div className="lg:col-span-5 space-y-4">
+            <div className="pen-wash-card p-5 rounded-2xl">
+              <div className="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-[#3B2E25]/15">
+                <label
+                  htmlFor="resultOutput"
+                  className="font-storybook text-base font-bold text-[#2B211A] flex items-center gap-2"
+                >
+                  <BookOpen className="w-4 h-4 text-[#C23E34]" />
+                  <span>冒險通知書預覽</span>
+                </label>
+
+                <div className="flex items-center gap-2">
+                  <span
+                    id="copyTip"
+                    className={`text-xs text-[#3D5A36] font-bold transition-all duration-200 flex items-center gap-1 ${
+                      copied ? 'opacity-100' : 'opacity-0 pointer-events-none'
+                    }`}
+                  >
+                    <Check className="w-3.5 h-3.5 text-[#3D5A36]" />
+                    <span>已成功複製</span>
+                  </span>
+
+                  {resultText && (
+                    <button
+                      type="button"
+                      onClick={() => copyToClipboard(resultText)}
+                      className="pen-btn-ghost text-xs font-bold px-2.5 py-1.5 min-h-[34px] rounded-lg flex items-center gap-1 cursor-pointer whitespace-nowrap"
+                      title="再次複製"
+                    >
+                      <Copy className="w-3.5 h-3.5 text-[#5E4B3C]" />
+                      <span>複製</span>
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              <textarea
+                id="resultOutput"
+                readOnly
+                rows={11}
+                value={resultText}
+                className="pen-journal-textarea font-mono-tabular w-full p-4 border-[1.5px] border-[#5E4B3C] rounded-xl text-sm text-[#2B211A] placeholder-[#9E8B78] focus:outline-none focus:border-[#C23E34] resize-y"
+                placeholder="填寫左側個案資料並點擊「產生並複製通知文字」後，這裡會顯示整齊排版的通知書內容..."
+              />
+            </div>
+
+            {/* Quiet Storybook Adventure Notes */}
+            <aside className="pen-wash-card p-4 rounded-2xl flex items-center gap-3.5">
+              <img
+                src="/icon.svg"
+                alt="抱大蘋果的可愛烏龜"
+                className="w-12 h-12 rounded-xl border border-[#3B2E25]/50 bg-[#F6EFE0] object-contain shrink-0"
+                referrerPolicy="no-referrer"
+              />
+              <div className="text-xs text-[#5E4B3C] leading-relaxed">
+                <p className="font-bold text-[#2B211A] mb-0.5">
+                  小烏龜的貼心小叮嚀
+                </p>
+                <p>
+                  可同時新增多位出院個案，產生後會自動複製到剪貼簿，直接貼進 LINE 或院內訊息即可傳送。
+                </p>
+              </div>
+            </aside>
           </div>
         </main>
       </div>

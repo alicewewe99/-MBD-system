@@ -19,12 +19,12 @@ export default defineConfig(() => {
         ],
         manifest: {
           id: '/',
-          name: 'MBD通知系統 - 耀西蘑菇島冒險',
+          name: 'MBD通知系統 - 眼鏡小烏龜冒險繪本',
           short_name: 'MBD通知',
           description:
-            '黃色大地與紅蘑菇森林・耀西出院護航大作戰！輕鬆建立多組出院個案並一鍵產生格式化通知文字。',
-          theme_color: '#fef08a',
-          background_color: '#fef08a',
+            '經典鋼筆淡彩繪本風格・眼鏡小烏龜的瑪利歐出院冒險！輕鬆建立多組出院個案並一鍵產生格式化通知文字。',
+          theme_color: '#F7F1E3',
+          background_color: '#F7F1E3',
           display: 'standalone',
           start_url: '/',
           scope: '/',
